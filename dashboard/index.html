@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="40" height="40"><circle cx="24" cy="24" r="21" fill="none" stroke="#2dd4a7" stroke-width="2"/><circle cx="24" cy="24" r="13" fill="none" stroke="#2dd4a7" stroke-width="1" opacity=".55"/><circle cx="24" cy="24" r="5" fill="none" stroke="#2dd4a7" stroke-width="1" opacity=".35"/><line x1="24" y1="24" x2="40" y2="10" stroke="#e8b34b" stroke-width="2.5"/><circle cx="33" cy="17" r="2.6" fill="#e8b34b"/><circle cx="17" cy="30" r="2" fill="#2dd4a7"/><circle cx="29" cy="31" r="1.6" fill="#2dd4a7" opacity=".7"/></svg>
+      </div>
+      <div>
+        <h1>Token Launch Radar</h1>
+        <p class="tagline">Protocols that record no token yet, ranked by what a launch would be worth — and how to farm each one before it happens.</p>
+      </div>
+    </div>
+    <dl class="stats" id="stats"></dl>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Board controls">
+    <label class="field grow">
+      <span>Search</span>
+      <input id="q" type="search" placeholder="Protocol name or slug…" autocomplete="off">
+    </label>
+    <label class="field">
+      <span>Category</span>
+      <select id="f-category"></select>
+    </label>
+    <label class="field">
+      <span>Chain</span>
+      <select id="f-chain"></select>
+    </label>
+    <label class="field">
+      <span>Min TVL</span>
+      <select id="f-tvl">
+        <option value="0">Any size</option>
+        <option value="10000000">$10M+</option>
+        <option value="50000000">$50M+</option>
+        <option value="100000000">$100M+</option>
+        <option value="500000000">$500M+</option>
+      </select>
+    </label>
+    <label class="field check">
+      <input id="f-watch" type="checkbox">
+      <span>Watchlist only</span>
+    </label>
+    <label class="field check">
+      <input id="f-growing" type="checkbox">
+      <span>Growing (7d &gt; 0)</span>
+    </label>
+  </section>
+
+  <p class="count" id="count"></p>
+
+  <div class="table-wrap">
+    <table id="board">
+      <thead>
+        <tr>
+          <th data-sort="rank" class="num sortable">#</th>
+          <th data-sort="name" class="sortable">Protocol</th>
+          <th data-sort="category" class="sortable">Category</th>
+          <th data-sort="tvl_usd" class="num sortable">TVL</th>
+          <th data-sort="change_7d" class="num sortable">7d</th>
+          <th data-sort="implied_value_usd" class="num sortable sorted-desc">Implied value</th>
+          <th data-sort="multiple" class="num sortable">Peer ×</th>
+          <th data-sort="age_days" class="num sortable">Age</th>
+          <th class="num">Farm cost</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <section id="detail" class="detail" hidden></section>
+
+  <section class="model" id="model">
+    <h2>How the radar prices a launch</h2>
+    <ol id="model-notes"></ol>
+    <p class="fineprint">Implied value is this board's own claim, computed from the snapshot's figures alone; it is not a prediction that a token will launch, or when. A protocol is listed as recording no token because the snapshot records none — a record is not proof none exists.</p>
+  </section>
+
+  <section class="live">
+    <h2>Already launched — the yardsticks</h2>
+    <p class="fineprint">The largest tokenised protocols in the snapshot. Their market-cap/TVL ratios are the peer multiples the model prices pre-token protocols against.</p>
+    <div class="live-grid" id="live"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Token Launch Radar · data: DefiLlama snapshot <span id="as-of"></span> · board, model and farm plans computed by the entry program from that snapshot alone · renders fully offline.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
